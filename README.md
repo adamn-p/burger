@@ -33,10 +33,33 @@ This installs the `whois`/`dig` CLIs, builds `osint-infra`'s Python venv, and
 run the script wherever you use the repo.)
 
 - **`osint-infra`** — DNS, WHOIS, and Wayback lookups. **No API keys.**
-- **`threat-intel`** — VirusTotal, URLhaus, ThreatFox, crt.sh. Needs two free
-  keys, exported before you launch Claude Code:
-  - `VIRUSTOTAL_API_KEY` — https://virustotal.com/gui/join-us
-  - `ABUSECH_AUTH_KEY` — https://auth.abuse.ch
+- **`threat-intel`** — VirusTotal, URLhaus, ThreatFox, crt.sh. `crt.sh` needs
+  no key; the rest use two free keys.
+
+### API keys
+
+Copy [`.env.example`](.env.example) to `.env`, fill in the keys you have, and
+load it before launching Claude Code:
+
+```bash
+cp .env.example .env      # then edit
+set -a; source .env; set +a
+```
+
+Nothing is required to start — the core stack (DNS/WHOIS/Wayback, crt.sh, the
+`/q-*` commands, `maigret`, built-in search) works with no keys. Keys unlock the
+threat-intel feeds and the AI-search / scraping skill scripts. See `.env.example`
+for what each one enables.
+
+### CLI OSINT tools
+
+- **`maigret`** — username search across 3000+ sites. Installed, no key.
+- **`ghunt`** — Google/Gmail account OSINT. Installed; run `ghunt login` once
+  (needs your Google cookies) before using `/q-osint email …` or `google`.
+- **`tgspyder`** — Telegram scraping. Not installed; add if you need Telegram.
+
+Install the first two with `uv tool install maigret ghunt` (already done in this
+repo's environment; re-run in a fresh clone).
 
 Then open this repo in Claude Code, approve the MCP servers when prompted, and
 ask e.g. *"DNS records for example.com"* or *"is example.com malicious?"*.
