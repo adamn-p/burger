@@ -1,0 +1,22 @@
+# Investigation working data — NEVER commit case data
+/investigations/
+/evidence/
+/raw-collections/
+/output/
+.active-case
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+
+# Local MCP override (repo ships a checked-in .mcp.json)
+.mcp.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
