@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "osint-infra": {
+      "command": "huntkit/mcp-servers/osint-infra/.venv/bin/python",
+      "args": ["huntkit/mcp-servers/osint-infra/server.py"]
+    },
+    "threat-intel": {
+      "command": "uv",
+      "args": ["run", "--directory", "huntkit/mcp-servers/threat-intel", "server.py"],
+      "env": {
+        "VIRUSTOTAL_API_KEY": "${VIRUSTOTAL_API_KEY}",
+        "ABUSECH_AUTH_KEY": "${ABUSECH_AUTH_KEY}"
+      }
+    }
+  }
+}

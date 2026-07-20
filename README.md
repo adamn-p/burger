@@ -17,5 +17,31 @@ It ships:
   see `huntkit/skills/`
 - **Rules, hooks, and templates** for evidence capture and case scaffolding
 
-See [`huntkit/README.md`](huntkit/README.md) for full usage. To configure the
-MCP servers, copy `huntkit/.mcp.json.template` and supply the required API keys.
+See [`huntkit/README.md`](huntkit/README.md) for full usage.
+
+## Running the OSINT tools
+
+The two MCP servers are registered in [`.mcp.json`](.mcp.json). To make them
+runnable:
+
+```bash
+./setup-osint.sh
+```
+
+This installs the `whois`/`dig` CLIs, builds `osint-infra`'s Python venv, and
+`uv sync`s `threat-intel`. (The venvs are git-ignored and environment-specific —
+run the script wherever you use the repo.)
+
+- **`osint-infra`** — DNS, WHOIS, and Wayback lookups. **No API keys.**
+- **`threat-intel`** — VirusTotal, URLhaus, ThreatFox, crt.sh. Needs two free
+  keys, exported before you launch Claude Code:
+  - `VIRUSTOTAL_API_KEY` — https://virustotal.com/gui/join-us
+  - `ABUSECH_AUTH_KEY` — https://auth.abuse.ch
+
+Then open this repo in Claude Code, approve the MCP servers when prompted, and
+ask e.g. *"DNS records for example.com"* or *"is example.com malicious?"*.
+
+> **Network note:** these tools reach external services (WHOIS port 43,
+> archive.org, virustotal.com, abuse.ch). A locked-down allowlist network
+> policy will block them — DNS lookups may still work, but WHOIS/Wayback/threat
+> feeds need a policy that permits those hosts.
